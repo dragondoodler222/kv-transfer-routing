@@ -1,0 +1,23 @@
+["qwen3-1.7b"]
+name = "Qwen/Qwen3-1.7B"
+revision = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+
+["qwen3-4b"]
+name = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+
+["qwen3-8b"]
+name = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+
+["qwen3-14b"]
+name = "Qwen/Qwen3-14B"
+revision = "40c069824f4251a91eefaf281ebe4c544efd3e18"
+
+["qwen3-32b"]
+name = "Qwen/Qwen3-32B"
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+["qwen3-30b-a3b"]
+name = "Qwen/Qwen3-30B-A3B"
+revision = "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39"

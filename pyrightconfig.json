@@ -1,0 +1,39 @@
+{
+  "include": [
+    "src",
+    "tests",
+    "experiments",
+    "verify",
+    "modal_app.py",
+    "query_cli.py"
+  ],
+  "extraPaths": [
+    "src",
+    "tests",
+    "external/resin"
+  ],
+  "strict": [
+    "src/kvrelay/engine",
+    "src/kvrelay/mappers",
+    "src/kvrelay/training/batches.py",
+    "src/kvrelay/training/residual_fit.py",
+    "src/kvrelay/training/losses.py",
+    "src/kvrelay/training/teacher_cache.py",
+    "src/kvrelay/training/trainer.py",
+    "src/kvrelay/corpus.py",
+    "src/kvrelay/kvcache.py",
+    "src/kvrelay/models.py"
+  ],
+  "pythonVersion": "3.12",
+  "venvPath": ".",
+  "venv": ".venv",
+  "typeCheckingMode": "standard",
+  "reportMissingParameterType": "error",
+  "reportMissingTypeArgument": "error",
+  "reportUnusedImport": "error",
+  "reportUnusedVariable": "error",
+  "reportUnnecessaryCast": "error",
+  "reportUnnecessaryIsInstance": "error",
+  "reportUnnecessaryComparison": "error",
+  "reportDeprecated": "error"
+}

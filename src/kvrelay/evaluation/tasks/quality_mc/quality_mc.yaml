@@ -1,0 +1,10 @@
+group: quality_mc
+task:
+  - quality_mc_hard
+  - quality_mc_easy
+aggregate_metric_list:
+  - aggregation: mean
+    metric: exact_match
+    weight_by_size: true
+metadata:
+  version: 1.0

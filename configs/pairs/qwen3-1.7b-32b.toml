@@ -1,0 +1,6 @@
+source = "qwen3-1.7b"
+target = "qwen3-32b"
+gpu = "B200"
+
+[runners]
+max_batch = 256

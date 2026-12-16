@@ -1,0 +1,10 @@
+base = "recolor-kl-d3"
+
+[residual]
+select = "loss"
+handoff = "mixed"
+teacher = "source"
+target_train = "attn"
+target_lr = 1.5e-5
+target_warmup = 80
+target_weight_decay = 0.01

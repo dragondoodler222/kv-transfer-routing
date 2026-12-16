@@ -1,0 +1,7 @@
+base = "recolor-kl-d3"
+
+[residual]
+source_train = "full"
+source_lr = 1.5e-5
+source_warmup = 80
+source_weight_decay = 0.01

@@ -1,0 +1,7 @@
+type = "ridge"
+solve = "recolor"
+data = "format-mix"
+k = 8
+lam = 0.01
+stride = 4
+tokens = 2_000_000

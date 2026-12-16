@@ -1,0 +1,5 @@
+base = "recolor-kl-d3-src-full"
+
+[residual]
+select = "loss"
+handoff = "mixed"

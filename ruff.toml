@@ -1,0 +1,23 @@
+# Kept out of pyproject.toml, whose changes rebuild the Modal image.
+line-length = 100
+target-version = "py312"
+src = [".", "src", "tests"]
+# Vendored code keeps its upstream style.
+extend-exclude = ["external"]
+force-exclude = true
+
+[lint]
+select = [
+    "E", "F", "W", "I", "N", "B", "UP", "SIM", "RUF", "PT",
+    "C4", "PIE", "RET", "PTH", "ERA", "T20", "TID",
+]
+ignore = ["F722", "N812"]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.per-file-ignores]
+"experiments/**" = ["T20"]
+"modal_app.py" = ["T20"]
+"query_cli.py" = ["T20"]
+"verify/**" = ["T20"]

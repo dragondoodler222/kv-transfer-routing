@@ -1,0 +1,4 @@
+base = "recolor-kl-d3-tgt-attn-qh"
+
+[residual]
+native_share = 0.5

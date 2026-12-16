@@ -1,0 +1,9 @@
+name = "source-only-{ngpus:int}-{gpu:gpu}"
+gpu = "{gpu}"
+
+[pools.source]
+model = "source"
+gpus = "{ngpus}"
+
+[routes]
+source = { decode = "source" }

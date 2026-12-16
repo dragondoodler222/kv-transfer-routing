@@ -1,0 +1,15 @@
+name = "disaggregated-{nsource_gpus:int}-{ntarget_gpus:int}-{gpu:gpu}"
+gpu = "{gpu}"
+
+[pools.source]
+model = "source"
+gpus = "{nsource_gpus}"
+
+[pools.target]
+model = "target"
+gpus = "{ntarget_gpus}"
+
+[routes]
+transfer = { prefill = "source", decode = "target" }
+target = { decode = "target" }
+source = { decode = "source" }

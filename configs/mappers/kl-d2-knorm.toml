@@ -1,0 +1,17 @@
+type = "ridge-kl"
+data = "d2"
+k = 8
+lam = 0.01
+stride = 4
+tokens = 2_000_000
+
+[residual]
+rank = 16
+data = "d2"
+tokens = 10_000_000
+new_tokens = 256
+batch = 16
+lr = 3e-4
+warmup = 50
+native = true
+key_norm = true

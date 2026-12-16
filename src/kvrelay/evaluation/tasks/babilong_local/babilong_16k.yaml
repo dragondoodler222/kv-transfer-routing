@@ -1,0 +1,10 @@
+group: babilong_16k
+task:
+  - babilong_16k_qa2
+  - babilong_16k_qa3
+aggregate_metric_list:
+  - aggregation: mean
+    metric: exact_match
+    weight_by_size: true
+metadata:
+  version: 1.0

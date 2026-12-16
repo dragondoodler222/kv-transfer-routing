@@ -1,0 +1,9 @@
+name = "target-only-{ngpus:int}-{gpu:gpu}"
+gpu = "{gpu}"
+
+[pools.target]
+model = "target"
+gpus = "{ngpus}"
+
+[routes]
+target = { decode = "target" }

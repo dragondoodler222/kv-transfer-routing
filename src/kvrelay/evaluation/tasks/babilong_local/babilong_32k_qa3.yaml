@@ -1,0 +1,5 @@
+include: _template_yaml
+task: babilong_32k_qa3
+dataset_name: "32k"
+test_split: qa3
+process_docs: !function utils.filter_32k

@@ -1,0 +1,63 @@
+[project]
+name = "kvrelay"
+version = "0.0.1"
+description = "Transferring KV caches between language models"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Taj Jethwani-Keyser" }, { name = "Dashiell Bhattacharya" }]
+license = { text = "Apache-2.0" }
+dependencies = [
+    "transformers==5.20.2",
+    "safetensors",
+    "jaxtyping",
+    "einops",
+    "polars",
+    "pyarrow",
+    "numpy",
+    "scipy",
+    "msgspec",
+    "pyzmq",
+]
+
+# Torch is separated into "CPU" and "CUDA" to support testing on non-GPU nodes.
+# Anything that depends on it also goes here to prevent re-installs.
+[project.optional-dependencies]
+cpu = ["torch==2.14.0", "resin", "flashinfer-python", "lm-eval[longbench]==0.4.13"]
+# NIXL moves caches between GPUs and hosts over NVLink, RDMA, or TCP (kvrelay/cluster).
+cuda = ["torch==2.14.0", "resin[cuda]", "lm-eval[longbench]==0.4.13", "nixl[cu13]==1.5.2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "pyright>=1.1.380",
+    "pre-commit>=3.7",
+    "beartype",
+    "import-linter>=2.17",
+]
+experiments = [
+    "datasets",
+    "matplotlib",
+    "modal>=1.6.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kvrelay"]
+
+[tool.uv]
+default-groups = ["dev", "experiments"]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "cpu" }]
+# Resin is vendored in external/resin, with our patches.
+resin = { path = "external/resin" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

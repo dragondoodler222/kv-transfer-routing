@@ -1,0 +1,11 @@
+name = "colocated-{ngpus:int}-{gpu:gpu}"
+gpu = "{gpu}"
+
+[pools.both]
+model = "both"
+gpus = "{ngpus}"
+
+[routes]
+transfer = { prefill = "both", decode = "both" }
+target = { decode = "both", model = "target" }
+source = { decode = "both", model = "source" }

@@ -1,0 +1,12 @@
+base = "recolor-format-mix"
+type = "ridge-kl"
+
+[residual]
+rank = 16
+data = "format-mix"
+tokens = 2_000_000
+new_tokens = 32
+batch = 16
+lr = 3e-4
+warmup = 20
+select = "first-token"

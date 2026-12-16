@@ -1,0 +1,19 @@
+task: longbench2_mc
+dataset_path: zai-org/LongBench-v2
+test_split: train
+output_type: generate_until
+process_docs: !function utils.process_docs_mc
+doc_to_text: !function utils.doc_to_text_mc
+doc_to_target: "{{answer}}"
+process_results: !function utils.process_results_mc
+generation_kwargs:
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 16
+  until: []
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

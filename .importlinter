@@ -1,0 +1,62 @@
+[importlinter]
+root_packages =
+    kvrelay
+    experiments
+    verify
+include_external_packages = True
+
+[importlinter:contract:kvrelay-layers]
+name = kvrelay imports only downward, and never its optional modules
+type = layers
+containers = kvrelay
+layers =
+    cluster | evaluation
+    engine | training
+    mappers
+    models | text
+    alignment | corpus | files | kvcache | routes
+exhaustive = True
+
+[importlinter:contract:experiments-optional]
+name = experiments core never imports optional modules
+type = forbidden
+source_modules = experiments
+forbidden_modules =
+    experiments.question_routing
+ignore_imports =
+    experiments.question_routing -> experiments.question_routing.**
+    experiments.question_routing.** -> experiments.question_routing
+    experiments.question_routing.** -> experiments.question_routing.**
+unmatched_ignore_imports_alerting = none
+
+[importlinter:contract:kvrelay-free]
+name = kvrelay stays free of experiment concerns
+type = forbidden
+source_modules = kvrelay
+forbidden_modules =
+    experiments
+    datasets
+    huggingface_hub
+    modal
+    subprocess
+
+[importlinter:contract:lm-eval]
+name = only kvrelay.evaluation.benchmarks imports lm-eval
+type = forbidden
+source_modules = kvrelay
+forbidden_modules = lm_eval
+ignore_imports =
+    kvrelay.evaluation.benchmarks -> lm_eval
+allow_indirect_imports = True
+
+[importlinter:contract:verify]
+name = verify stays independent of engine, mappers, cluster, evaluation, and experiments
+type = forbidden
+source_modules = verify
+forbidden_modules =
+    kvrelay.engine
+    kvrelay.mappers
+    kvrelay.cluster
+    kvrelay.evaluation
+    kvrelay.training
+    experiments
