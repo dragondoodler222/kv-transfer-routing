@@ -12,7 +12,7 @@ from experiments.baselines.vllm.plot import (
     VLLMWorkloadSpec,
     vllm_figure_available,
 )
-from experiments.plots.__main__ import all_figure_names
+from experiments.plots.__main__ import PAPER_TABLE, all_figure_names
 from experiments.plots.__main__ import main as plots_main
 from experiments.plots.benchmarks import (
     TASK_LABELS,
@@ -199,6 +199,7 @@ def test_stats_manifest_and_commit_warnings(capsys: pytest.CaptureFixture[str]) 
         *(f.name for f in SERVING_FIGURES),
         *(f.name for f in CONCURRENCY_FIGURES),
         *(f.name for f in VLLM_WORKLOAD_FIGURES),
+        *PAPER_TABLE,
     ]
     assert names == all_figure_names()
     assert len(names) == len(set(names))
@@ -418,3 +419,26 @@ def test_handoff_extraction_and_validation(
     out = plot_handoff_figure(spec, results, tmp_path / "figs")
     assert out.exists()
     assert out.stat().st_size > 1000
+
+
+# A paper figure is skipped by default until its results are pulled, then renders from them.
+def test_paper_figures_wait_for_their_results(tmp_path: Path) -> None:
+    from experiments.plots.paper import (
+        PAPER_FIGURES,
+        RUNS,
+        paper_figure_available,
+        plot_paper_figure,
+    )
+    from experiments.tasks import TASKS
+
+    final = next(figure for figure in PAPER_FIGURES if figure.name == "paper_final_transfer")
+    assert not paper_figure_available(final, tmp_path)
+    for run in ("4b", "32b", "up", "up-handoff", "down"):
+        directory = tmp_path / "benchmarks" / RUNS[run]
+        directory.mkdir(parents=True)
+        for task in TASKS[:2]:
+            pl.DataFrame({"score": [0.0, 1.0]}).write_parquet(directory / f"{task.task}.parquet")
+    assert paper_figure_available(final, tmp_path)
+    path = plot_paper_figure(final, tmp_path, tmp_path / "figs")
+    assert path.exists()
+    assert path.with_suffix(".png").exists()

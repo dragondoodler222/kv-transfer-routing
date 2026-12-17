@@ -44,6 +44,7 @@ make benchmark PAIR=qwen3-8b-32b MAPPER=recolor-kl-format-mix-2m-short  # fan ou
 make pull                                                               # fetch Modal results into results/
 make report PAIR=qwen3-8b-32b MAPPER=recolor-kl-format-mix-2m-short     # scores, retention, paired p-values
 make plots                                                              # render SVG figures from saved results
+make plots ARGS="--only paper"                                          # the paper's figures, as PDF and PNG
 
 # Multi-GPU cluster serving and benchmarks
 make run PAIR=qwen3-8b-32b MAPPER=recolor-kl-format-mix-2m-short CLUSTER=disaggregated-1-3-h200 ARGS="bench-serve --concurrency 64"

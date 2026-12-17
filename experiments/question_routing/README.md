@@ -60,6 +60,15 @@ Two-stage routing across both directions, with those pairs and mappers as defaul
 Both take `--cluster`, `--no-trained-native` and `--replace`. They run
 on CPU (`GPU=none`) and use a GPU for the ridge and neighbour fits when there is one.
 
+## Figures
+
+`make pull` also fetches `question-routing/`. `make plots ARGS="--only paper"` then draws the
+paper's figures into `results/plots/`: the serving system (`paper_system`), each routing system's
+frontier beside its routing shares (`paper_routing_up`, `paper_routing_down`, `paper_routing_six`,
+`paper_routing_final_mix`) and every frontier on one plot (`paper_routing_frontiers`), from both
+per-pair results and the two-stage one (`plots.py`). The 14B mark needs a two-stage result priced
+with `--alone-pairs`, as `full.py` does by default.
+
 ## Outputs
 
 `results/prompt-embeddings/<models>/bge-base-en-v1.5_<gpu>.parquet`: per question its task, id,
@@ -79,5 +88,7 @@ encoder tokens and embedding.
   shares]`, and `.../fixed` as `[cost share, macro score]` of always taking each option.
   Two-stage routers are named `<early>+<late>`.
 - `alone`: each model answering every question alone, its macro score and measured cost share.
+  Two-stage results also price each `--alone-pairs` pair's source (by default Qwen3-14B) as
+  `<pair>:source`.
 - `cost_unit` (two-stage): costs are shares of the up pair's target (the 32B) answering every
   question alone. Per pair, they are shares of always recomputing.

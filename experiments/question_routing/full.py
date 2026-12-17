@@ -15,6 +15,8 @@
 # and "prompt-knn+prompt-knn" commits to a branch and option at once, before any prefill: its late
 # stage reads the early utilities, so it takes the best of every branch's options. Bench-serve has
 # no prompt encoder, so measured costs leave it out.
+# Beside the four models alone (as "<setup>:<route>"), "alone" prices each --alone-pairs pair's
+# source answering the same questions alone (as "<pair>:source"), for reference.
 #
 #   python -m experiments.question_routing.full
 
@@ -59,6 +61,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--up-mapper", default="recolor-kl-d3-src-full-qh")
     parser.add_argument("--down-pair", default="qwen3-32b-4b")
     parser.add_argument("--down-mapper", default="recolor-kl-d3-tgt-attn-qh-native")
+    parser.add_argument("--alone-pairs", nargs="*", default=["qwen3-14b-32b"])
     add_options(parser)
     args = parser.parse_args(argv)
     contexts = {
@@ -84,6 +87,12 @@ def main(argv: list[str] | None = None) -> None:
             alone[f"{setup}:{route}"] = alone_totals(
                 context, route, tables[setup], args.trained_native, clusters[setup]
             )
+    for pair in args.alone_pairs:
+        # Only the pair's stock natives are read, so the up recipe serves as any recipe would.
+        other = Context(load_pair(pair), args.up_mapper, args.replace)
+        alone[f"{pair}:source"] = alone_totals(
+            other, Route.SOURCE, tables["up"], False, args.cluster or default_cluster(other)
+        )
     unit = alone["up:target"]["measured"]
     for totals in alone.values():
         totals["measured"] /= unit
